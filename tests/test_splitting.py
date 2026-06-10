@@ -70,6 +70,7 @@ def test_model_feature_columns_excludes_identifiers_dates_and_target() -> None:
             "paid_amt": [1000.0],
             "overdue_amt": [0.0],
             "dpd": [0],
+            "fin_source_file": ["features_financials.csv"],
             "safe_numeric": [1.0],
             "safe_category": ["Good"],
         }

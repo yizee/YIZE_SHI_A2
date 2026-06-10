@@ -221,6 +221,8 @@ def validate_pipeline_outputs(config: PipelineConfig) -> dict[str, Any]:
         config.model_bank_dir / "model.joblib",
         config.model_bank_dir / "metadata.json",
         config.model_bank_dir / "feature_schema.json",
+        config.model_bank_dir / "reference_distribution.json",
+        config.model_bank_dir / "validation_metrics.json",
         config.gold_dir
         / "model_monitoring"
         / "monthly_performance_stability.parquet",
@@ -254,6 +256,9 @@ def validate_pipeline_outputs(config: PipelineConfig) -> dict[str, Any]:
         / "model_monitoring"
         / "monthly_performance_stability.parquet"
     )
+    feature_stability = _read_parquet(
+        config.gold_dir / "model_monitoring" / "feature_stability.parquet"
+    )
     violations = []
     if (
         len(feature_store) != 12_500
@@ -270,8 +275,35 @@ def validate_pipeline_outputs(config: PipelineConfig) -> dict[str, Any]:
         or predictions["loan_id"].nunique() != 1_985
     ):
         violations.append("predictions must contain 1,985 unique test loans")
-    if monthly["prediction_month"].nunique() != 4:
-        violations.append("monitoring must contain four prediction months")
+    expected_months = {
+        pd.Timestamp(month).to_period("M") for month in BACKFILL_MONTHS
+    }
+    prediction_months = set(
+        pd.to_datetime(predictions["prediction_month"]).dt.to_period("M")
+    )
+    monitoring_months = set(
+        pd.to_datetime(monthly["prediction_month"]).dt.to_period("M")
+    )
+    stability_months = set(
+        pd.to_datetime(feature_stability["prediction_month"]).dt.to_period(
+            "M"
+        )
+    )
+    if prediction_months != expected_months:
+        violations.append("predictions must cover the four backfill months")
+    if monitoring_months != expected_months:
+        violations.append("monitoring must cover the four backfill months")
+    if stability_months != expected_months:
+        violations.append(
+            "feature stability must cover the four backfill months"
+        )
+    probabilities = pd.to_numeric(
+        predictions["default_probability"], errors="coerce"
+    )
+    if probabilities.isna().any() or not probabilities.between(0, 1).all():
+        violations.append("prediction probabilities must be within [0, 1]")
+    if predictions["model_version"].nunique() != 1:
+        violations.append("predictions must use exactly one model version")
     for column in [
         "attr_snapshot_date",
         "fin_snapshot_date",

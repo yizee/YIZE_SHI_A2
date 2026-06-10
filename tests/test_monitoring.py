@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from loan_default_pipeline.charts import render_monitoring_charts
 from loan_default_pipeline.monitoring import (
@@ -112,6 +113,39 @@ def test_build_monitoring_tables_returns_monthly_and_feature_records() -> None:
         "missing_rate_change",
         "drift_status",
     }.issubset(feature_stability.columns)
+
+
+def test_build_monitoring_tables_rejects_mixed_model_versions_per_month() -> None:
+    reference_features = pd.DataFrame(
+        {"loan_id": ["R1", "R2"], "risk_feature": [0.1, 0.2]}
+    )
+    production_features = pd.DataFrame(
+        {"loan_id": ["L1", "L2"], "risk_feature": [0.3, 0.4]}
+    )
+    predictions = pd.DataFrame(
+        {
+            "loan_id": ["L1", "L2"],
+            "prediction_month": pd.to_datetime(
+                ["2024-10-01", "2024-10-01"]
+            ),
+            "default_probability": [0.3, 0.4],
+            "predicted_default": [0, 1],
+            "model_version": ["v1", "v2"],
+        }
+    )
+    labels = pd.DataFrame(
+        {"loan_id": ["L1", "L2"], "default_label": [0, 1]}
+    )
+
+    with pytest.raises(ValueError, match="multiple model versions"):
+        build_monitoring_tables(
+            reference_features=reference_features,
+            reference_probabilities=np.array([0.1, 0.2]),
+            production_features=production_features,
+            predictions=predictions,
+            labels=labels,
+            monitored_features=["risk_feature"],
+        )
 
 
 def test_render_monitoring_charts_creates_four_png_files(tmp_path) -> None:

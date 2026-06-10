@@ -148,6 +148,13 @@ def build_monitoring_tables(
     production["prediction_month"] = pd.to_datetime(
         production["prediction_month"], errors="raise"
     )
+    model_versions_per_month = production.groupby(
+        "prediction_month"
+    )["model_version"].nunique()
+    if model_versions_per_month.gt(1).any():
+        raise ValueError(
+            "A prediction month contains multiple model versions"
+        )
 
     monthly_rows: list[dict[str, Any]] = []
     feature_rows: list[dict[str, Any]] = []

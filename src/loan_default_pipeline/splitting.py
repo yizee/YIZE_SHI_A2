@@ -96,6 +96,8 @@ def model_feature_columns(frame: pd.DataFrame) -> list[str]:
     for column in frame.columns:
         if column in FORBIDDEN_MODEL_COLUMNS:
             continue
+        if column.endswith("_source_file"):
+            continue
         if column.endswith("_date") or column.endswith("_month"):
             continue
         if pd.api.types.is_datetime64_any_dtype(frame[column]):

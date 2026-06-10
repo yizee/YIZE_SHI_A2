@@ -127,4 +127,6 @@ def test_validate_pipeline_outputs_reports_missing_contract(
     message = str(error.value)
     assert "feature_store.parquet" in message
     assert "model.joblib" in message
+    assert "reference_distribution.json" in message
+    assert "validation_metrics.json" in message
     assert "performance_over_time.png" in message

@@ -50,9 +50,11 @@ def test_compose_declares_required_airflow_services() -> None:
     ]:
         assert service in source
     assert "LocalExecutor" in source
+    assert "DAGS_ARE_PAUSED_AT_CREATION" in source
     assert "EXECUTION_API_SERVER_URL" in source
     assert "API_AUTH__JWT_SECRET" in source
     assert "airflow db migrate" in source
+    assert "Airflow UI: http://localhost:8080" in source
 
 
 def test_dockerfile_pins_airflow_runtime() -> None:
