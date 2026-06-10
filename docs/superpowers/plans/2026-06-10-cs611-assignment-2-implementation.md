@@ -72,11 +72,11 @@
 - Create: `.gitignore`
 - Create: `requirements.txt`
 
-- [ ] Write failing tests that assert required input names, temporal boundaries, output directories, and deterministic random seed.
-- [ ] Run `pytest tests/test_orchestration.py -v`; expect failure because package modules do not exist.
-- [ ] Implement immutable configuration dataclasses and directory creation helpers.
-- [ ] Implement raw-input and output-contract validators with actionable exceptions.
-- [ ] Run `pytest tests/test_orchestration.py -v`; expect all tests to pass.
+- [x] Write failing tests that assert required input names, temporal boundaries, output directories, and deterministic random seed.
+- [x] Run `pytest tests/test_orchestration.py -v`; expect failure because package modules do not exist.
+- [x] Implement immutable configuration dataclasses and directory creation helpers.
+- [x] Implement raw-input and output-contract validators with actionable exceptions.
+- [x] Run `pytest tests/test_orchestration.py -v`; expect all tests to pass.
 
 ### Task 2: Silver Loan Facts and Label Store
 
@@ -85,12 +85,12 @@
 - Create: `src/loan_default_pipeline/labels.py`
 - Create: `tests/test_labels.py`
 
-- [ ] Write tests for MOB, installments missed, first missed date, DPD, and `30 DPD at MOB6`.
-- [ ] Include boundary cases: MOB5 excluded, MOB6 with 0 DPD negative, MOB6 with 29 DPD negative, MOB6 with 30 DPD positive.
-- [ ] Run `pytest tests/test_labels.py -v`; expect failure because label functions do not exist.
-- [ ] Implement loan cleaning and pure label derivation functions.
-- [ ] Implement one-row-per-loan label-store output with `label_observation_date` and `label_definition`.
-- [ ] Run `pytest tests/test_labels.py -v`; expect all tests to pass.
+- [x] Write tests for MOB, installments missed, first missed date, DPD, and `30 DPD at MOB6`.
+- [x] Include boundary cases: MOB5 excluded, MOB6 with 0 DPD negative, MOB6 with 29 DPD negative, MOB6 with 30 DPD positive.
+- [x] Run `pytest tests/test_labels.py -v`; expect failure because label functions do not exist.
+- [x] Implement loan cleaning and pure label derivation functions.
+- [x] Implement one-row-per-loan label-store output with `label_observation_date` and `label_definition`.
+- [x] Run `pytest tests/test_labels.py -v`; expect all tests to pass.
 
 ### Task 3: Point-in-Time Feature Store
 
@@ -98,13 +98,13 @@
 - Create: `src/loan_default_pipeline/features.py`
 - Create: `tests/test_features.py`
 
-- [ ] Write tests proving that as-of joins select the latest snapshot on or before application and never select a future row.
-- [ ] Write a test proving applications without clickstream remain in the feature store with `has_clickstream = 0`.
-- [ ] Write tests for credit-history parsing and financial ratio edge cases.
-- [ ] Run `pytest tests/test_features.py -v`; expect failure because feature functions do not exist.
-- [ ] Implement source cleaning, application base construction, as-of joins, clickstream aggregation, and model-agnostic feature engineering.
-- [ ] Run `pytest tests/test_features.py -v`; expect all tests to pass.
-- [ ] Run the datamart build on full source data and verify 12,500 unique feature rows and labels.
+- [x] Write tests proving that as-of joins select the latest snapshot on or before application and never select a future row.
+- [x] Write a test proving applications without clickstream remain in the feature store with `has_clickstream = 0`.
+- [x] Write tests for credit-history parsing and financial ratio edge cases.
+- [x] Run `pytest tests/test_features.py -v`; expect failure because feature functions do not exist.
+- [x] Implement source cleaning, application base construction, as-of joins, clickstream aggregation, and model-agnostic feature engineering.
+- [x] Run `pytest tests/test_features.py -v`; expect all tests to pass.
+- [x] Run the datamart build on full source data and verify 12,500 unique feature rows and labels.
 
 ### Task 4: Temporal Split and Leakage-Safe Model Pipelines
 
@@ -227,4 +227,3 @@
 - [ ] Create the final ZIP with code, data, datamart and one-line `Readme.txt`.
 - [ ] Run the submission validator on the ZIP.
 - [ ] Deliver the ZIP and presentation PDF.
-

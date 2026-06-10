@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 .venv/
 
+data/*.csv
 airflow/logs/
 airflow/airflow.db
 airflow/airflow.cfg
@@ -21,4 +22,3 @@ presentation/*.pdf
 !model_bank/.gitkeep
 !monitoring/.gitkeep
 !presentation/.gitkeep
-
