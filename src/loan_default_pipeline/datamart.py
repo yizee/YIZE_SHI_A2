@@ -9,7 +9,10 @@ from loan_default_pipeline.features import (
     build_application_base,
     latest_asof_join,
 )
-from loan_default_pipeline.labels import build_label_store, derive_loan_facts
+from loan_default_pipeline.labels import (
+    build_label_store as derive_label_store,
+    derive_loan_facts,
+)
 
 
 FINANCIAL_NUMERIC_COLUMNS = [
@@ -175,12 +178,12 @@ def _feature_columns_only(joined: pd.DataFrame, base: pd.DataFrame) -> pd.DataFr
     ]
 
 
-def build_gold_tables(
+def build_feature_store(
     loans: pd.DataFrame,
     attributes: pd.DataFrame,
     financials: pd.DataFrame,
     clickstream: pd.DataFrame,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
+) -> pd.DataFrame:
     base = build_application_base(loans)
     join_base = base[["loan_id", "customer_id", "loan_start_date"]]
 
@@ -221,7 +224,23 @@ def build_gold_tables(
     feature_store = feature_store.sort_values(
         ["loan_start_date", "loan_id"]
     ).reset_index(drop=True)
-    label_store = build_label_store(loans).sort_values(
+    return feature_store
+
+
+def build_label_store(loans: pd.DataFrame) -> pd.DataFrame:
+    return derive_label_store(loans).sort_values(
         ["loan_start_date", "loan_id"]
     ).reset_index(drop=True)
+
+
+def build_gold_tables(
+    loans: pd.DataFrame,
+    attributes: pd.DataFrame,
+    financials: pd.DataFrame,
+    clickstream: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    feature_store = build_feature_store(
+        loans, attributes, financials, clickstream
+    )
+    label_store = build_label_store(loans)
     return feature_store, label_store

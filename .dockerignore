@@ -1,0 +1,12 @@
+.git
+.pytest_cache
+__pycache__
+*.pyc
+data
+datamart
+model_bank
+monitoring
+outputs
+presentation
+work
+logs

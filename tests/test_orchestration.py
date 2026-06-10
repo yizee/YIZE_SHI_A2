@@ -4,6 +4,12 @@ import pytest
 
 from loan_default_pipeline.config import PipelineConfig
 from loan_default_pipeline.io import ensure_output_directories
+from loan_default_pipeline.orchestration import (
+    PIPELINE_STAGE_ORDER,
+    OutputValidationError,
+    execute_stages,
+    validate_pipeline_outputs,
+)
 from loan_default_pipeline.validation import InputValidationError, validate_raw_inputs
 
 
@@ -75,3 +81,50 @@ def test_validate_raw_inputs_returns_named_paths(project_root: Path) -> None:
     assert set(paths) == set(config.raw_files)
     assert {path.name for path in paths.values()} == EXPECTED_RAW_FILES
 
+
+def test_execute_stages_uses_declared_order(project_root: Path) -> None:
+    config = PipelineConfig(project_root=project_root)
+    calls: list[str] = []
+
+    stage_functions = {
+        stage: (lambda _config, stage=stage: calls.append(stage))
+        for stage in PIPELINE_STAGE_ORDER
+    }
+    execute_stages(config, stage_functions=stage_functions)
+
+    assert calls == list(PIPELINE_STAGE_ORDER)
+
+
+def test_execute_stages_stops_after_failure(project_root: Path) -> None:
+    config = PipelineConfig(project_root=project_root)
+    calls: list[str] = []
+
+    def fail(_config: PipelineConfig) -> None:
+        calls.append("build_silver")
+        raise RuntimeError("silver failed")
+
+    stage_functions = {
+        stage: (lambda _config, stage=stage: calls.append(stage))
+        for stage in PIPELINE_STAGE_ORDER
+    }
+    stage_functions["build_silver"] = fail
+
+    with pytest.raises(RuntimeError, match="silver failed"):
+        execute_stages(config, stage_functions=stage_functions)
+
+    assert calls == ["validate_inputs", "build_bronze", "build_silver"]
+
+
+def test_validate_pipeline_outputs_reports_missing_contract(
+    project_root: Path,
+) -> None:
+    config = PipelineConfig(project_root=project_root)
+    ensure_output_directories(config)
+
+    with pytest.raises(OutputValidationError) as error:
+        validate_pipeline_outputs(config)
+
+    message = str(error.value)
+    assert "feature_store.parquet" in message
+    assert "model.joblib" in message
+    assert "performance_over_time.png" in message
