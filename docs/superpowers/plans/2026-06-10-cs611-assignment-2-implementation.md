@@ -114,15 +114,15 @@
 - Create: `tests/test_splitting.py`
 - Create: `tests/test_modelling.py`
 
-- [ ] Write tests for the fixed train/validation/test month boundaries.
-- [ ] Write tests that identifiers, dates, labels, and post-application fields are absent from model inputs.
-- [ ] Write a test demonstrating preprocessing statistics are learned from training rows only.
-- [ ] Run the new tests; expect failure because splitting and modelling functions do not exist.
-- [ ] Implement numeric/categorical column discovery and a `ColumnTransformer`.
-- [ ] Implement Logistic Regression and HistGradientBoosting candidates with deterministic settings.
-- [ ] Implement validation metrics, PR-AUC model selection, recall-constrained F1 threshold selection, and model-bank metadata.
-- [ ] Run the new tests; expect all tests to pass.
-- [ ] Train on full data and record candidate comparison and champion artefacts.
+- [x] Write tests for the fixed train/validation/test month boundaries.
+- [x] Write tests that identifiers, dates, labels, and post-application fields are absent from model inputs.
+- [x] Write a test demonstrating preprocessing statistics are learned from training rows only.
+- [x] Run the new tests; expect failure because splitting and modelling functions do not exist.
+- [x] Implement numeric/categorical column discovery and a `ColumnTransformer`.
+- [x] Implement Logistic Regression and HistGradientBoosting candidates with deterministic settings.
+- [x] Implement validation metrics, PR-AUC model selection, recall-constrained F1 threshold selection, and model-bank metadata.
+- [x] Run the new tests; expect all tests to pass.
+- [x] Train on full data and record candidate comparison and champion artefacts.
 
 ### Task 5: Monthly Inference and Gold Predictions
 
