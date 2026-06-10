@@ -1,7 +1,7 @@
 FROM apache/airflow:3.1.6-python3.11
 
-COPY requirements-docker.txt /tmp/requirements-docker.txt
-RUN pip install --no-cache-dir -r /tmp/requirements-docker.txt
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 COPY src /opt/airflow/project/src
 COPY dags /opt/airflow/project/dags

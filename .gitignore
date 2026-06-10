@@ -10,6 +10,8 @@ data/*.csv
 airflow/logs/
 airflow/airflow.db
 airflow/airflow.cfg
+logs/*
+!logs/.gitkeep
 
 datamart/bronze/
 datamart/silver/
@@ -18,6 +20,11 @@ model_bank/*
 monitoring/*
 presentation/*.pptx
 presentation/*.pdf
+outputs/*.pptx
+outputs/*.pdf
+outputs/*.zip
+outputs/artifact-build-manifest.json
+outputs/manual-*/
 
 !datamart/.gitkeep
 !model_bank/.gitkeep

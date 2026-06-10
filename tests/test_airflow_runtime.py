@@ -4,7 +4,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DAG_PATH = PROJECT_ROOT / "dags" / "loan_default_ml_pipeline.py"
-COMPOSE_PATH = PROJECT_ROOT / "docker-compose.yml"
+COMPOSE_PATH = PROJECT_ROOT / "docker-compose.yaml"
 DOCKERFILE_PATH = PROJECT_ROOT / "Dockerfile"
 
 
@@ -59,4 +59,4 @@ def test_dockerfile_pins_airflow_runtime() -> None:
     source = DOCKERFILE_PATH.read_text(encoding="utf-8")
 
     assert "apache/airflow:3.1.6-python3.11" in source
-    assert "requirements-docker.txt" in source
+    assert "requirements.txt" in source
