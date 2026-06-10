@@ -130,11 +130,11 @@
 - Create: `src/loan_default_pipeline/inference.py`
 - Create: `tests/test_inference.py`
 
-- [ ] Write tests for model loading, schema validation, monthly row selection, prediction schema and idempotent partition overwrite.
-- [ ] Run `pytest tests/test_inference.py -v`; expect failure.
-- [ ] Implement batch scoring and partitioned Parquet output.
-- [ ] Backfill October 2024 through January 2025.
-- [ ] Verify each eligible application appears once with probability, class, threshold and model version.
+- [x] Write tests for model loading, schema validation, monthly row selection, prediction schema and idempotent partition overwrite.
+- [x] Run `pytest tests/test_inference.py -v`; expect failure.
+- [x] Implement batch scoring and partitioned Parquet output.
+- [x] Backfill October 2024 through January 2025.
+- [x] Verify each eligible application appears once with probability, class, threshold and model version.
 
 ### Task 6: Performance and Stability Monitoring
 
