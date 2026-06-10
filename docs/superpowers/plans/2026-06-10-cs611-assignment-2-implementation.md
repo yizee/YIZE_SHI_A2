@@ -143,11 +143,11 @@
 - Create: `src/loan_default_pipeline/charts.py`
 - Create: `tests/test_monitoring.py`
 
-- [ ] Write tests for PSI identity, shifted distributions, missing-rate deltas, single-class metric handling and monthly output schema.
-- [ ] Run `pytest tests/test_monitoring.py -v`; expect failure.
-- [ ] Implement reference bins from training data, monthly PSI, performance metrics and tidy monitoring records.
-- [ ] Implement four deterministic PNG charts: performance, rates, prediction PSI and feature PSI heatmap.
-- [ ] Run tests and generate charts from actual backfill outputs.
+- [x] Write tests for PSI identity, shifted distributions, missing-rate deltas, single-class metric handling and monthly output schema.
+- [x] Run `pytest tests/test_monitoring.py -v`; expect failure.
+- [x] Implement reference bins from training data, monthly PSI, performance metrics and tidy monitoring records.
+- [x] Implement four deterministic PNG charts: performance, rates, prediction PSI and feature PSI heatmap.
+- [x] Run tests and generate charts from actual backfill outputs.
 
 ### Task 7: End-to-End Orchestration and CLI
 
